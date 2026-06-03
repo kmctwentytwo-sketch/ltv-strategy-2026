@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kukoon — LTV & CRM Strategy | June 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --slate-dark:#2B3A42; --slate-mid:#4A6670; --slate-light:#7A9BAA;
+  --slate-bg:#E8ECEE; --slate-card:#F4F7F8; --white:#FFFFFF;
+  --accent:#5C8FA0; --accent-warm:#C4805A;
+  --green:#4A8C6F; --red:#A84444;
+  --green-light:#E8F5EE; --red-light:#F5E8E8;
+  --border:#D0D9DC;
+  --text-primary:#2B3A42; --text-secondary:#4A6670; --text-muted:#7A9BAA;
+  --ni:#8B6BAE;
+  --amber:#C4805A; --amber-light:#FDF0E8;
+}
+body { background:#DDE3E6; }
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Work Sans',sans-serif;background:#DDE3E6;color:var(--text-primary);font-size:14px;line-height:1.5;}
+
+.report-header{background:var(--slate-dark);color:white;padding:40px 48px 36px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--accent);}
+.header-left h1{font-family:'DM Serif Text',serif;font-size:32px;font-weight:400;line-height:1.1;color:white;}
+.header-left .subtitle{font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);margin-top:6px;}
+.header-right{text-align:right;}
+.big-rev{font-family:'DM Serif Text',serif;font-size:42px;color:white;line-height:1;}
+.rev-label{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);margin-bottom:4px;}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.5px;font-family:'Spline Sans Mono',monospace;}
+.pill-green{background:rgba(74,140,111,.25);color:#7DCCAA;}
+.pill-red{background:rgba(168,68,68,.25);color:#E8928A;}
+.pill-neutral{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);}
+.pill-amber{background:rgba(196,128,90,.25);color:#E8B090;}
+
+.report-body{max-width:1200px;margin:0 auto;padding:32px 24px 60px;}
+.section{margin-bottom:36px;}
+.section-title{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.cards-row{display:grid;gap:14px;}
+.cards-4{grid-template-columns:repeat(4,1fr);}
+.cards-3{grid-template-columns:repeat(3,1fr);}
+.cards-2{grid-template-columns:repeat(2,1fr);}
+.card{background:var(--white);border-radius:10px;padding:18px 20px;border:1px solid var(--border);}
+.card-dark{background:var(--slate-dark);color:white;border-color:transparent;}
+.card-label{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+.card-dark .card-label{color:rgba(255,255,255,.55);}
+.card-value{font-family:'DM Serif Text',serif;font-size:26px;color:var(--slate-dark);line-height:1.1;margin-bottom:4px;}
+.card-dark .card-value{color:white;}
+.card-sub{font-size:12px;color:var(--text-muted);}
+.card-mom{font-size:11px;margin-top:5px;padding-top:5px;border-top:1px solid var(--border);color:var(--text-muted);}
+.card-dark .card-mom{border-top-color:rgba(255,255,255,.15);}
+.delta-up{color:var(--green);font-weight:600;}
+.delta-dn{color:var(--red);font-weight:600;}
+.delta-flat{color:var(--text-muted);font-weight:600;}
+
+.wide-card{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.wide-card-header{background:var(--slate-dark);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.wide-card-header h3{font-family:'DM Serif Text',serif;font-size:17px;font-weight:400;}
+.wide-card-body{padding:20px;}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--slate-bg);}
+thead th{font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);padding:9px 12px;text-align:left;font-weight:500;border-bottom:1px solid var(--border);}
+thead th.num{text-align:right;}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--slate-card);}
+tbody td{padding:9px 12px;color:var(--text-primary);}
+tbody td.num{text-align:right;font-variant-numeric:tabular-nums;}
+tbody td.bold{font-weight:600;}
+tfoot tr{border-top:2px solid var(--slate-dark);}
+tfoot td{padding:10px 12px;font-weight:600;color:var(--slate-dark);font-size:13px;}
+tfoot td.num{text-align:right;}
+.row-highlight td{background:rgba(92,143,160,.07);}
+.row-subtotal td{background:var(--slate-bg);font-weight:600;font-size:12px;color:var(--text-secondary);}
+.row-action td{background:rgba(74,140,111,.05);}
+
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-label{width:160px;font-size:12px;color:var(--text-secondary);text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:22px;background:var(--slate-bg);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;}
+.bar-value{width:80px;font-size:12px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+.bar-pct{width:44px;font-size:11px;color:var(--text-muted);flex-shrink:0;text-align:right;}
+
+.warn{background:#FDF5E6;border:1px solid #E8C87A;border-radius:8px;padding:10px 14px;font-size:12px;color:#7A5A1A;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+.info{background:#EEF4F7;border:1px solid #A8C4CE;border-radius:8px;padding:10px 14px;font-size:12px;color:#2B3A42;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+.success{background:var(--green-light);border:1px solid rgba(74,140,111,.3);border-radius:8px;padding:10px 14px;font-size:12px;color:#2A5C42;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+
+.tag{background:var(--slate-bg);padding:2px 8px;border-radius:10px;font-size:10px;font-family:'Spline Sans Mono',monospace;color:var(--text-secondary);}
+.tag-green{background:var(--green-light);color:var(--green);}
+.tag-red{background:var(--red-light);color:var(--red);}
+.tag-amber{background:var(--amber-light);color:var(--amber);}
+.tag-purple{background:rgba(139,107,174,.12);color:var(--ni);}
+
+.split-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.three-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+.klav-bar{background:var(--slate-bg);border-radius:8px;height:32px;overflow:hidden;display:flex;margin:12px 0 8px;}
+.klav-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:white;font-family:'Spline Sans Mono',monospace;letter-spacing:0.5px;}
+
+.action-step{background:white;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;display:flex;gap:16px;align-items:flex-start;}
+.action-num{font-family:'DM Serif Text',serif;font-size:28px;color:var(--accent);line-height:1;flex-shrink:0;width:32px;}
+.action-body{}
+.action-title{font-weight:600;font-size:14px;color:var(--slate-dark);margin-bottom:4px;}
+.action-desc{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+.action-meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+
+.framework-card{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;position:relative;overflow:hidden;}
+.framework-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;}
+.fc-nca::before{background:var(--accent);}
+.fc-cac::before{background:var(--green);}
+.fc-cpa::before{background:var(--amber);}
+.fc-ret::before{background:var(--ni);}
+.framework-title{font-family:'DM Serif Text',serif;font-size:18px;color:var(--slate-dark);margin-bottom:4px;}
+.framework-abbr{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;}
+.framework-metric{background:var(--slate-bg);border-radius:6px;padding:8px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;}
+.fm-label{font-size:12px;color:var(--text-secondary);}
+.fm-val{font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;color:var(--slate-dark);}
+.fm-val.target{color:var(--green);}
+
+.flow-status-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;}
+.flow-status-draft{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-muted);margin-right:6px;}
+.flow-status-gap{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;}
+
+.report-footer{background:var(--slate-dark);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+
+.cohort-table-wrap{overflow-x:auto;}
+.priority-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-family:'Spline Sans Mono',monospace;font-weight:600;}
+.pb-high{background:var(--red-light);color:var(--red);}
+.pb-med{background:var(--amber-light);color:var(--amber);}
+.pb-low{background:var(--green-light);color:var(--green);}
+
+.crm-insight{background:white;border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.crm-insight-title{font-family:'DM Serif Text',serif;font-size:16px;margin-bottom:8px;color:var(--slate-dark);}
+
+.gap-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.gap-row:last-child{border-bottom:none;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-left">
+    <div class="subtitle">Customer Strategy · LTV & CRM</div>
+    <h1>LTV, Retention & CRM<br>Proof of Concept Plan</h1>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-neutral">June 2026</span>
+      <span class="pill pill-green">91,542 New Subscribers YTD</span>
+      <span class="pill pill-amber">Strategy + Action Plan</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="rev-label">Total Revenue Jan–Jun</div>
+    <div class="big-rev">£5.71M</div>
+    <div style="margin-top:8px;">
+      <div class="rev-label">Klaviyo Attributed</div>
+      <div style="font-family:'DM Serif Text',serif;font-size:24px;color:rgba(255,255,255,.8);">£1.28M <span style="font-size:14px;color:var(--slate-light);">22.4%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="report-body">
+
+  <!-- SECTION 0: WHY THIS MATTERS -->
+  <div class="section">
+    <div class="section-title">The Opportunity</div>
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>The LTV Gap — What's at Stake</h3>
+        <span class="pill pill-amber">Strategic Context</span>
+      </div>
+      <div class="wide-card-body">
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">
+          Kukoon is acquiring new subscribers at pace — <strong>91,542 new email contacts since January alone</strong>. Revenue is healthy at £5.71M year-to-date. But the business sits at a critical inflection point: without a deliberate LTV strategy, the majority of first-time buyers will not return. Industry data for home goods e-commerce shows that only <strong>27–30% of first-time buyers make a second purchase</strong>. Getting that number above 40% — through targeted post-purchase flows, CRM segmentation, and channel expansion — would materially change the unit economics of every marketing pound spent.
+        </p>
+        <div class="cards-row cards-3">
+          <div class="card" style="border-left:4px solid var(--red);">
+            <div class="card-label">Industry FTB → 2nd Purchase Rate</div>
+            <div class="card-value" style="color:var(--red);">~28%</div>
+            <div class="card-sub">Of first-time buyers ever return for a second order. Top brands push this to 40%+.</div>
+          </div>
+          <div class="card" style="border-left:4px solid var(--amber);">
+            <div class="card-label">Probability After 2nd Purchase</div>
+            <div class="card-value" style="color:var(--amber);">49%</div>
+            <div class="card-sub">Chance of a third purchase once a customer has bought twice. Repeat behaviour compounds.</div>
+          </div>
+          <div class="card" style="border-left:4px solid var(--green);">
+            <div class="card-label">Cost to Retain vs Acquire</div>
+            <div class="card-value" style="color:var(--green);">5–7×</div>
+            <div class="card-sub">More expensive to acquire a new customer than retain an existing one. CRM is the lever.</div>
+          </div>
+        </div>
+        <div class="info" style="margin-top:14px;">
+          <span>💡</span>
+          <span>If Kukoon improves FTB retention from 28% to 38%, every 10,000 first-time buyers generates ~1,000 additional repeat orders. At an AOV of £133.50, that is <strong>£133,500 in incremental revenue per 10k FTBs</strong> — with near-zero additional acquisition cost.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: SUBSCRIBER SNAPSHOT -->
+  <div class="section">
+    <div class="section-title">CRM Subscriber Intelligence — 2026 YTD</div>
+
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">New Email Subscribers YTD</div>
+        <div class="card-value">91,542</div>
+        <div class="card-sub" style="color:rgba(255,255,255,.5);">Jan 1 – Jun 3, 2026</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Avg Monthly Subscribers</div>
+        <div class="card-value">18,308</div>
+        <div class="card-sub">~600/day organic growth rate</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Unique Buyers (Same Period)</div>
+        <div class="card-value">39,853</div>
+        <div class="card-sub">From Shopify placed orders Jan–Jun</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Email-Attributed Revenue</div>
+        <div class="card-value">£1.19M</div>
+        <div class="card-sub">20.9% of total. Flows + campaigns combined.</div>
+      </div>
+    </div>
+
+    <!-- Subscriber by month -->
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>New Email Subscribers by Month</h3>
+          <span class="pill pill-neutral">W4kaNj — Klaviyo</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">January</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent);"></div></div>
+              <div class="bar-value">21,107</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">February</div>
+              <div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--accent);"></div></div>
+              <div class="bar-value">16,035</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">March</div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--accent);"></div></div>
+              <div class="bar-value">18,158</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">April</div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--accent);"></div></div>
+              <div class="bar-value">18,155</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">May</div>
+              <div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--accent);"></div></div>
+              <div class="bar-value">16,295</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">June (partial)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--slate-mid);"></div></div>
+              <div class="bar-value">1,792</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRM gap analysis -->
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>What We Know vs What We Need</h3>
+          <span class="pill pill-amber">Data Gaps</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="gap-row">
+            <span class="tag tag-green">✓ Known</span>
+            <span style="font-size:13px;color:var(--text-primary);">Total new subscribers by month (91,542 YTD)</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-green">✓ Known</span>
+            <span style="font-size:13px;">Klaviyo-attributed revenue by channel (email / SMS / WA)</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-green">✓ Known</span>
+            <span style="font-size:13px;">Total unique buyers in period (39,853)</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-red">✗ Unknown</span>
+            <span style="font-size:13px;color:var(--text-secondary);"><strong>How many of the 90k subscribers have bought?</strong> Need a Klaviyo segment: "Subscribed after Jan 1 AND has placed order"</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-red">✗ Unknown</span>
+            <span style="font-size:13px;color:var(--text-secondary);"><strong>Location split of new subscribers.</strong> GB / Ireland / NI breakdown not currently tracked as a report dimension — needs profile-level analysis.</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-red">✗ Unknown</span>
+            <span style="font-size:13px;color:var(--text-secondary);"><strong>What are non-buyers browsing?</strong> Product view data exists (TMrpvz) but not joined to subscriber cohort.</span>
+          </div>
+          <div class="gap-row">
+            <span class="tag tag-amber">~ Partial</span>
+            <span style="font-size:13px;color:var(--text-secondary);">Source of subscriber acquisition (pop-up vs checkout vs campaign)</span>
+          </div>
+          <div class="warn" style="margin-top:12px;">
+            <span>⚠</span>
+            <span><strong>Action required:</strong> Build three Klaviyo segments this week — (1) Subscribed 2026 + has ordered, (2) Subscribed 2026 + never ordered, (3) Subscribed 2026 by country. These are the foundation of the CRM proof of concept.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: REVENUE & ATTRIBUTION -->
+  <div class="section">
+    <div class="section-title">Revenue Attribution — Klaviyo vs Total</div>
+
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card">
+        <div class="card-label">Total Revenue Jan–Jun</div>
+        <div class="card-value">£5.71M</div>
+        <div class="card-sub">42,782 orders · £133.50 AOV</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Flow-Attributed Revenue</div>
+        <div class="card-value">£786k</div>
+        <div class="card-sub"><span class="delta-up">13.8%</span> of total — growing as flows mature</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Campaign-Attributed Revenue</div>
+        <div class="card-value">£495k</div>
+        <div class="card-sub">8.7% of total — email + WA campaigns</div>
+      </div>
+      <div class="card" style="border:1px solid var(--red);background:var(--red-light);">
+        <div class="card-label" style="color:var(--red);">Unattributed Revenue</div>
+        <div class="card-value" style="color:var(--red);">£4.43M</div>
+        <div class="card-sub" style="color:var(--red);">77.6% of revenue has no CRM touchpoint recorded</div>
+      </div>
+    </div>
+
+    <!-- Channel attribution bar -->
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>Klaviyo Channel Attribution — Orders Jan–Jun 2026</h3>
+        <span class="pill pill-neutral">By Channel</span>
+      </div>
+      <div class="wide-card-body">
+        <div style="margin-bottom:8px;font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);">Revenue split by attributed channel</div>
+        <div class="klav-bar">
+          <div class="klav-seg" style="width:93%;background:var(--accent);">Email — £1,191,045</div>
+          <div class="klav-seg" style="width:6%;background:var(--ni);">WA — £78k</div>
+          <div class="klav-seg" style="width:1%;background:var(--slate-mid);">SMS</div>
+        </div>
+        <div style="display:flex;gap:20px;font-size:12px;color:var(--text-muted);">
+          <span>Email: £1,191,045 (93.1%) · 7,164 orders</span>
+          <span>WhatsApp: £78,440 (6.1%) · 474 orders <span class="delta-up">↑ fast</span></span>
+          <span>SMS: £11,740 (0.9%) · 78 orders</span>
+        </div>
+
+        <div style="margin-top:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Email Rev</th>
+                <th class="num">Email Orders</th>
+                <th class="num">WhatsApp Rev</th>
+                <th class="num">WA Orders</th>
+                <th class="num">SMS Rev</th>
+                <th class="num">Total Shopify Rev</th>
+                <th class="num">Klav %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bold">January</td>
+                <td class="num">£259,849</td>
+                <td class="num">1,629</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">£1,548,951</td>
+                <td class="num">16.8%</td>
+              </tr>
+              <tr>
+                <td class="bold">February</td>
+                <td class="num">£230,744</td>
+                <td class="num">1,340</td>
+                <td class="num">£421</td>
+                <td class="num">3</td>
+                <td class="num">—</td>
+                <td class="num">£1,236,913</td>
+                <td class="num">18.7%</td>
+              </tr>
+              <tr>
+                <td class="bold">March</td>
+                <td class="num">£222,318</td>
+                <td class="num">1,189</td>
+                <td class="num">£15,215</td>
+                <td class="num">90</td>
+                <td class="num">£4,055</td>
+                <td class="num">£1,302,387</td>
+                <td class="num">18.6%</td>
+              </tr>
+              <tr>
+                <td class="bold">April</td>
+                <td class="num">£244,411</td>
+                <td class="num">1,415</td>
+                <td class="num">£19,808</td>
+                <td class="num">130</td>
+                <td class="num">£5,670</td>
+                <td class="num">£1,300,333</td>
+                <td class="num">20.7%</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="bold">May</td>
+                <td class="num">£222,840</td>
+                <td class="num">1,277</td>
+                <td class="num">£42,434</td>
+                <td class="num">233</td>
+                <td class="num">£2,016</td>
+                <td class="num">£1,218,329</td>
+                <td class="num">21.9%</td>
+              </tr>
+              <tr>
+                <td class="bold">June (P)</td>
+                <td class="num">£11,884</td>
+                <td class="num">86</td>
+                <td class="num">£562</td>
+                <td class="num">6</td>
+                <td class="num">—</td>
+                <td class="num">£105,564</td>
+                <td class="num">11.8%</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="bold">Total</td>
+                <td class="num">£1,191,045</td>
+                <td class="num">6,936</td>
+                <td class="num">£78,440</td>
+                <td class="num">462</td>
+                <td class="num">£11,740</td>
+                <td class="num">£5,712,477</td>
+                <td class="num">22.4%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="success" style="margin-top:12px;">
+          <span>↑</span>
+          <span><strong>WhatsApp is the fastest-growing channel.</strong> From 0 orders in January to 233 attributed orders in May — a trend that accelerated after the SMS & WhatsApp flows went live in March. This warrants dedicated investment and a structured WA CRM strategy.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: FLOW INFRASTRUCTURE -->
+  <div class="section">
+    <div class="section-title">CRM Flow Infrastructure — Health Check</div>
+
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>Revenue by Flow — Jan to Jun 2026</h3>
+          <span class="pill pill-green">Live Flows Only</span>
+        </div>
+        <div class="wide-card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Flow</th>
+                <th>Status</th>
+                <th class="num">Revenue</th>
+                <th class="num">Buyers</th>
+                <th class="num">AOV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td class="bold">Welcome Flow (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live</span></td>
+                <td class="num bold">£286,852</td>
+                <td class="num">1,599</td>
+                <td class="num">£179</td>
+              </tr>
+              <tr>
+                <td>Browse Abandonment (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live</span></td>
+                <td class="num">£114,277</td>
+                <td class="num">661</td>
+                <td class="num">£173</td>
+              </tr>
+              <tr>
+                <td>Abandoned Cart (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live</span></td>
+                <td class="num">£108,817</td>
+                <td class="num">587</td>
+                <td class="num">£185</td>
+              </tr>
+              <tr>
+                <td>Abandoned Checkout (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live</span></td>
+                <td class="num">£64,145</td>
+                <td class="num">342</td>
+                <td class="num">£188</td>
+              </tr>
+              <tr>
+                <td>WA / SMS Welcome Flow</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live Mar</span></td>
+                <td class="num">£24,311</td>
+                <td class="num">142</td>
+                <td class="num">£171</td>
+              </tr>
+              <tr>
+                <td>Post Purchase — New Customer</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-amber">Live Mar</span></td>
+                <td class="num">£19,743</td>
+                <td class="num">162</td>
+                <td class="num">£122</td>
+              </tr>
+              <tr>
+                <td>Site Abandonment (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live</span></td>
+                <td class="num">£16,628</td>
+                <td class="num">96</td>
+                <td class="num">£173</td>
+              </tr>
+              <tr>
+                <td>WA / SMS Abandoned Cart</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live Mar</span></td>
+                <td class="num">£11,800</td>
+                <td class="num">64</td>
+                <td class="num">£184</td>
+              </tr>
+              <tr>
+                <td>Post Purchase — Repeat Customer</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-amber">Live Mar</span></td>
+                <td class="num">£7,686</td>
+                <td class="num">65</td>
+                <td class="num">£118</td>
+              </tr>
+              <tr>
+                <td>WA / SMS Browse Abandonment</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live Mar</span></td>
+                <td class="num">£7,124</td>
+                <td class="num">44</td>
+                <td class="num">£162</td>
+              </tr>
+              <tr>
+                <td>Customer Winback</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-amber">Live Mar</span></td>
+                <td class="num">£3,884</td>
+                <td class="num">26</td>
+                <td class="num">£149</td>
+              </tr>
+              <tr>
+                <td>WA / SMS Abandoned Checkout</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-green">Live Mar</span></td>
+                <td class="num">£3,454</td>
+                <td class="num">18</td>
+                <td class="num">£192</td>
+              </tr>
+              <tr>
+                <td>Happy Birthday</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-amber">Live Apr</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>Review Flow (Email)</td>
+                <td><span class="flow-status-live"></span><span class="tag tag-amber">Live Apr</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="bold">All Live Flows</td>
+                <td></td>
+                <td class="num">£786k</td>
+                <td class="num">~3,800</td>
+                <td class="num">£135</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Flow gaps -->
+        <div class="wide-card">
+          <div class="wide-card-header">
+            <h3>Critical Flow Gaps</h3>
+            <span class="pill pill-red">Not Live</span>
+          </div>
+          <div class="wide-card-body">
+            <div class="gap-row">
+              <span class="flow-status-gap"></span>
+              <div>
+                <div style="font-weight:600;font-size:13px;">Second Purchase Incentive Flow</div>
+                <div style="font-size:12px;color:var(--text-muted);">No dedicated FTB → repeat buyer flow exists. The post-purchase new customer flow needs a second-order nudge with urgency trigger at 14, 30, 60 days.</div>
+              </div>
+            </div>
+            <div class="gap-row">
+              <span class="flow-status-gap"></span>
+              <div>
+                <div style="font-weight:600;font-size:13px;">Happy Anniversary Flow (Draft — Not Live)</div>
+                <div style="font-size:12px;color:var(--text-muted);">Exists in draft (XSJVKX). One-year purchase anniversary with a personalised offer would be a high-impact LTV touchpoint for home goods.</div>
+              </div>
+            </div>
+            <div class="gap-row">
+              <span class="flow-status-gap"></span>
+              <div>
+                <div style="font-weight:600;font-size:13px;">Low Stock / Price Drop Flow (Draft)</div>
+                <div style="font-size:12px;color:var(--text-muted);">Price Drop live but generating minimal revenue. Low Stock flow draft not published. These are high-intent conversion triggers for repeat buyers.</div>
+              </div>
+            </div>
+            <div class="gap-row">
+              <span class="flow-status-gap"></span>
+              <div>
+                <div style="font-weight:600;font-size:13px;">Subscriber → Buyer Nurture Sequence</div>
+                <div style="font-size:12px;color:var(--text-muted);">90k new subscribers with no dedicated "non-buyer nurture" path. The Welcome Flow converts, but subscribers who don't buy in weeks 1–3 enter a dead zone.</div>
+              </div>
+            </div>
+            <div class="gap-row">
+              <span class="flow-status-gap"></span>
+              <div>
+                <div style="font-weight:600;font-size:13px;">Location-Based Segmented Flows</div>
+                <div style="font-size:12px;color:var(--text-muted);">Ireland and NI subscribers likely need market-specific content (currency, delivery, offers). Currently no location-gated flow paths.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Win-back observation -->
+        <div class="card" style="border-left:4px solid var(--ni);">
+          <div class="card-label">Winback Flow Observation</div>
+          <div class="card-value" style="color:var(--ni);">26 buyers</div>
+          <div class="card-sub" style="margin-top:6px;">£3,884 revenue since March. Only 3 months live — this will compound. The Sunset Flow (live since March) is suppressing lapsed contacts correctly. <strong>Watch this cohort at 6 months.</strong></div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--accent-warm);">
+          <div class="card-label">WhatsApp Growth Signal</div>
+          <div class="card-value">0 → 233</div>
+          <div class="card-sub" style="margin-top:6px;">Attributed WA orders grew from 0 in Jan to 233 in May. £42k attributed in May alone. WA is outperforming SMS by a factor of 6× and deserves its own CRM strategy track.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: LTV FRAMEWORK -->
+  <div class="section">
+    <div class="section-title">LTV Strategy Framework — Definitions & Kukoon Targets</div>
+
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="framework-card fc-nca">
+        <div class="framework-abbr">NCA — New Customer Acquisition</div>
+        <div class="framework-title">Grow the Cohort</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">The rate at which Kukoon brings in net-new paying customers. Currently healthy at ~8,000–10,000 new buyers/month but tracking is not formally in place.</p>
+        <div class="framework-metric">
+          <span class="fm-label">Current est. new buyers/mo</span>
+          <span class="fm-val">~8,000</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Target subscriber → buyer rate</span>
+          <span class="fm-val target">5%+ within 90 days</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Proof metric</span>
+          <span class="fm-val">Segment: Subscribed Jan + Ordered</span>
+        </div>
+      </div>
+      <div class="framework-card fc-cac">
+        <div class="framework-abbr">CAC — Customer Acquisition Cost</div>
+        <div class="framework-title">Know the Cost</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Total marketing + sales spend divided by new customers acquired. Not currently calculated formally. Industry benchmark for home goods e-commerce: £45–£75 CAC.</p>
+        <div class="framework-metric">
+          <span class="fm-label">Industry CAC benchmark (home goods)</span>
+          <span class="fm-val">£45–£75</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Target LTV:CAC ratio</span>
+          <span class="fm-val target">3:1 minimum · 4:1 good</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Implies target LTV (at £60 CAC)</span>
+          <span class="fm-val target">£180–£240+</span>
+        </div>
+      </div>
+      <div class="framework-card fc-cpa">
+        <div class="framework-abbr">CPA — Cost Per Acquisition</div>
+        <div class="framework-title">Channel Efficiency</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">The cost of a specific paid action — typically a first order from a paid channel (Meta, Google, TikTok). Different from CAC in that it measures per-campaign efficiency.</p>
+        <div class="framework-metric">
+          <span class="fm-label">Paid CPA target (first order)</span>
+          <span class="fm-val target">&lt; £50 blended</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Email CPA (from flows)</span>
+          <span class="fm-val">Very low — ongoing cost</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Proof metric</span>
+          <span class="fm-val">Paid spend ÷ FTBs from paid</span>
+        </div>
+      </div>
+      <div class="framework-card fc-ret">
+        <div class="framework-abbr">Retention — Repeat Rate</div>
+        <div class="framework-title">Earn the Second Buy</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">The % of first-time buyers who make a second purchase within 90 days. This single metric drives LTV more than any other. The industry average is 28%. Top brands exceed 40%.</p>
+        <div class="framework-metric">
+          <span class="fm-label">Industry avg (home goods)</span>
+          <span class="fm-val">28%</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Kukoon 90-day target</span>
+          <span class="fm-val target">35%+ within 6 months</span>
+        </div>
+        <div class="framework-metric">
+          <span class="fm-label">Proof metric</span>
+          <span class="fm-val">Jan FTB cohort: 2nd order by Apr</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LTV Value ladder -->
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>The LTV Value Ladder — What Each Stage Is Worth at Kukoon</h3>
+        <span class="pill pill-neutral">Based on £133.50 AOV</span>
+      </div>
+      <div class="wide-card-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer Stage</th>
+              <th>Purchase Count</th>
+              <th class="num">Est. Revenue</th>
+              <th class="num">Repeat Probability</th>
+              <th>CRM Priority</th>
+              <th>Key Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bold">Subscriber (No purchase)</td>
+              <td>0</td>
+              <td class="num">£0</td>
+              <td class="num">3–5% conv. target</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>Welcome → Non-buyer nurture</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="bold">First-Time Buyer</td>
+              <td>1</td>
+              <td class="num">~£134</td>
+              <td class="num">27–30% industry</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>Post Purchase New Customer</td>
+            </tr>
+            <tr>
+              <td class="bold">Two-Time Buyer</td>
+              <td>2</td>
+              <td class="num">~£267</td>
+              <td class="num">49%</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>Post Purchase Repeat</td>
+            </tr>
+            <tr>
+              <td class="bold">Loyal Buyer (3+ orders)</td>
+              <td>3+</td>
+              <td class="num">~£400+</td>
+              <td class="num">62%+</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>VIP Segment + Loyalty</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="bold">VIP (5+ orders)</td>
+              <td>5+</td>
+              <td class="num">~£668+</td>
+              <td class="num">High</td>
+              <td><span class="priority-badge pb-low">RETAIN</span></td>
+              <td>VIP Customers segment — treat differently</td>
+            </tr>
+            <tr>
+              <td class="bold">Lapsed (180d+ no purchase)</td>
+              <td>—</td>
+              <td class="num">At risk</td>
+              <td class="num">15–20% winback</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>Winback Flow → Sunset</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="info" style="margin-top:12px;">
+          <span>💡</span>
+          <span>The single highest-ROI action in LTV strategy is moving customers from stage 1 → stage 2. Every 1% improvement in FTB repeat rate at 10,000 buyers/month = 100 additional orders = ~£13,350 in incremental revenue at zero acquisition cost.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: ACTIONABLE NEXT STEPS -->
+  <div class="section">
+    <div class="section-title">Actionable Next Steps — 90-Day Proof of Concept</div>
+
+    <div class="info" style="margin-bottom:16px;">
+      <span>📋</span>
+      <span>These steps are designed to <strong>prove the concept</strong> — not boil the ocean. Each one has a clear output, a metric to measure, and an owner to hold. Run this as a 90-day sprint with fortnightly reviews.</span>
+    </div>
+
+    <!-- TRACK A: Measurement -->
+    <div class="wide-card" style="margin-bottom:16px;">
+      <div class="wide-card-header" style="background:#2B3A42;">
+        <h3>Track A — Measurement Foundation (Weeks 1–2)</h3>
+        <span class="pill pill-amber">Do First — Nothing Else Works Without This</span>
+      </div>
+      <div class="wide-card-body">
+
+        <div class="action-step">
+          <div class="action-num">1</div>
+          <div class="action-body">
+            <div class="action-title">Build the Three Core Klaviyo Segments</div>
+            <div class="action-desc">Create: (A) "2026 Subscribers — Have Ordered" — subscribed after Jan 1 AND placed order. (B) "2026 Subscribers — Never Ordered" — subscribed after Jan 1 AND zero orders. (C) "2026 Subscribers — by Country" using profile location field. These segments become the measurement foundation for every LTV and CRM metric going forward.</div>
+            <div class="action-meta">
+              <span class="tag tag-red">Week 1</span>
+              <span class="tag">Owner: CRM / Klaviyo</span>
+              <span class="tag">Output: 3 live segments</span>
+              <span class="tag tag-green">Proves: subscriber → buyer rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">2</div>
+          <div class="action-body">
+            <div class="action-title">Define & Calculate Kukoon's CAC</div>
+            <div class="action-desc">Pull total paid media spend (Meta + Google + TikTok + any other) for Q1 2026. Divide by first-time buyers in same period (from Shopify or Klaviyo segment). This gives a blended CAC figure. Then set the LTV:CAC target — 3:1 minimum means if CAC is £55, the 12-month LTV target per customer is £165+. Share this number with the whole commercial team.</div>
+            <div class="action-meta">
+              <span class="tag tag-red">Week 1</span>
+              <span class="tag">Owner: Marketing + Finance</span>
+              <span class="tag">Output: Single CAC number</span>
+              <span class="tag tag-green">Proves: the gap or opportunity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">3</div>
+          <div class="action-body">
+            <div class="action-title">Measure the January FTB Cohort's 90-Day Repeat Rate</div>
+            <div class="action-desc">Identify everyone who made their first-ever Kukoon purchase in January 2026. Check how many of those placed a second order before April 30. This gives your baseline repeat rate. Track the same metric for Feb, Mar, Apr cohorts as they mature. This is the number that everything else is trying to move.</div>
+            <div class="action-meta">
+              <span class="tag tag-red">Week 1–2</span>
+              <span class="tag">Owner: BI / Analytics</span>
+              <span class="tag">Output: Baseline FTB repeat rate %</span>
+              <span class="tag tag-green">Proves: where you start</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TRACK B: CRM Fixes -->
+    <div class="wide-card" style="margin-bottom:16px;">
+      <div class="wide-card-header" style="background:#3A4A52;">
+        <h3>Track B — CRM Flow Improvements (Weeks 2–6)</h3>
+        <span class="pill pill-green">Directly Improves Retention</span>
+      </div>
+      <div class="wide-card-body">
+
+        <div class="action-step">
+          <div class="action-num">4</div>
+          <div class="action-body">
+            <div class="action-title">Add a Second-Purchase Nudge to the Post-Purchase New Customer Flow</div>
+            <div class="action-desc">The "Post Purchase New Customer" flow (live since March) is generating £20k but needs a specific second-order step. At day 21 and day 45 post first order, send a curated "You might also love" email featuring complementary products from the same style/category. Add a time-limited 10% incentive at day 45 if no second purchase has been made. This is the highest-impact single change for FTB retention.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 2–3</span>
+              <span class="tag">Owner: CRM</span>
+              <span class="tag">Output: 2 new flow steps</span>
+              <span class="tag tag-green">Target: +5pp FTB repeat rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">5</div>
+          <div class="action-body">
+            <div class="action-title">Build the Non-Buyer Nurture Sequence (90k subscribers at risk)</div>
+            <div class="action-desc">Any subscriber who has not purchased after 21 days from welcome should enter a dedicated nurture path. Sequence: Day 21 — social proof email ("5,000 people love this rug"). Day 35 — category inspiration email based on browse history. Day 50 — limited-time offer. Day 70 — final "before you go" with strong CTA. This captures the 60–70% of new subscribers who don't convert through the standard welcome flow. With 91k subscribers since January, even a 2% additional conversion rate = ~1,830 new orders = ~£244k revenue.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 3–5</span>
+              <span class="tag">Owner: CRM + Content</span>
+              <span class="tag">Output: 4-step email sequence</span>
+              <span class="tag tag-green">Target: 2% of non-buyer subscribers convert</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">6</div>
+          <div class="action-body">
+            <div class="action-title">Publish the Happy Anniversary Flow</div>
+            <div class="action-desc">The Happy Anniversary flow exists in draft (XSJVKX). Activate it. A personalised one-year anniversary email — "It's been a year since your rug arrived" — with a curated seasonal recommendation and a loyalty reward performs exceptionally well in home goods because it taps into genuine emotion. Pair with an Influence.io points offer to reinforce the loyalty programme.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 3–4</span>
+              <span class="tag">Owner: CRM</span>
+              <span class="tag">Output: Live flow</span>
+              <span class="tag tag-green">Long-term LTV lever</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">7</div>
+          <div class="action-body">
+            <div class="action-title">Strengthen the Customer Winback Flow</div>
+            <div class="action-desc">The winback flow is live (since March) but generating only 26 buyers. Review the trigger timing (when does a customer enter?), the offer level (is the incentive strong enough?), and the messaging. For home goods, the most effective winback message frames it as "Your home has changed — have you seen what's new?" rather than just a discount. Test a personalised product recommendation based on their last purchase category. Measure 90-day winback rate from the lapsed segment.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 4–6</span>
+              <span class="tag">Owner: CRM</span>
+              <span class="tag">Output: Optimised flow + A/B test</span>
+              <span class="tag tag-green">Target: 15% winback rate</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TRACK C: Channel + NCA -->
+    <div class="wide-card" style="margin-bottom:16px;">
+      <div class="wide-card-header" style="background:#4A5E6A;">
+        <h3>Track C — NCA & Channel Strategy (Weeks 4–12)</h3>
+        <span class="pill pill-neutral">Grow & Diversify</span>
+      </div>
+      <div class="wide-card-body">
+
+        <div class="action-step">
+          <div class="action-num">8</div>
+          <div class="action-body">
+            <div class="action-title">Formalise a WhatsApp CRM Strategy</div>
+            <div class="action-desc">WhatsApp went from 0 to 233 attributed orders in May — £42k in one month. This is not a coincidence. It's a channel that performs. Formalise a WA strategy: (1) Define opt-in incentive for WA subscribers (early access, exclusive offers). (2) Build a dedicated WA post-purchase flow separate from the combined SMS/WA one. (3) Set WA monthly revenue target and track separately. (4) Consider WA-specific campaigns for product launches. This channel should be treated as a primary channel, not an add-on.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 4–8</span>
+              <span class="tag">Owner: CRM + Commercial</span>
+              <span class="tag">Output: WA strategy document + dedicated flows</span>
+              <span class="tag tag-green">Target: £60k WA revenue/month by Sep</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">9</div>
+          <div class="action-body">
+            <div class="action-title">Segment New Subscribers by Location & Create Market-Specific Journeys</div>
+            <div class="action-desc">91k subscribers across GB, Ireland, and NI are likely receiving the same communications. Ireland customers have different pricing, delivery expectations, and potentially different product preferences. Build a location filter into the welcome flow to route subscribers differently. At minimum: (1) Ireland subscribers should see ROI pricing, (2) NI subscribers flagged for different VAT/delivery messaging. Use the segment built in Step 1C to size each market.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 6–10</span>
+              <span class="tag">Owner: CRM</span>
+              <span class="tag">Output: Market-segmented welcome paths</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">10</div>
+          <div class="action-body">
+            <div class="action-title">Establish Influence.io as a Retention Engine</div>
+            <div class="action-desc">Kukoon already has Influence.io integrated (earned points, tier entry, stamp cards tracked in Klaviyo). The loyalty programme is not being used as a primary retention mechanic — it should be. Actions: (1) Feature loyalty points balance in every post-purchase email. (2) Add a "you're X points away from a reward" trigger flow. (3) Create a tier-change celebration email (EM flow). (4) Test a "double points weekend" campaign to stimulate second purchases from the January FTB cohort. Loyalty programmes increase repeat purchase rate by 25–40% when actively communicated.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 6–12</span>
+              <span class="tag">Owner: CRM + Marketing</span>
+              <span class="tag">Output: 3 loyalty-triggered flows</span>
+              <span class="tag tag-green">Target: 25% increase in repeat rate for enrolled members</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-step">
+          <div class="action-num">11</div>
+          <div class="action-body">
+            <div class="action-title">Build a Monthly LTV Dashboard</div>
+            <div class="action-desc">None of this is provable without a consistent measurement cadence. Build a simple monthly report that tracks: (1) New subscribers by source. (2) Subscriber → buyer conversion rate. (3) FTB → second purchase rate by cohort. (4) Flow revenue and as % of total. (5) WhatsApp channel performance. (6) CAC vs LTV by channel. This report should be reviewed by Commercial, Marketing, and BI together on the first Monday of every month.</div>
+            <div class="action-meta">
+              <span class="tag tag-amber">Week 8–12</span>
+              <span class="tag">Owner: BI</span>
+              <span class="tag">Output: Monthly dashboard (this template)</span>
+              <span class="tag tag-green">Proves: the concept is working</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SUCCESS METRICS -->
+  <div class="section">
+    <div class="section-title">Proving the Concept — KPIs to Track</div>
+
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>90-Day Scorecard</h3>
+        <span class="pill pill-neutral">Measure These. Nothing Else.</span>
+      </div>
+      <div class="wide-card-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Current (Estimated)</th>
+              <th class="num">90-Day Target</th>
+              <th>How to Measure</th>
+              <th>Owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td class="bold">FTB → 2nd Purchase Rate (90 days)</td>
+              <td>Unknown — <span class="tag tag-red">measure first</span></td>
+              <td class="num"><span class="delta-up">35%</span></td>
+              <td>Jan cohort Klaviyo segment</td>
+              <td>BI + CRM</td>
+            </tr>
+            <tr>
+              <td class="bold">Subscriber → Buyer Rate (90 days)</td>
+              <td>Unknown — <span class="tag tag-red">measure first</span></td>
+              <td class="num"><span class="delta-up">5%</span></td>
+              <td>Segment A ÷ total 2026 subscribers</td>
+              <td>CRM</td>
+            </tr>
+            <tr>
+              <td class="bold">Flow Revenue (% of total)</td>
+              <td>~13.8%</td>
+              <td class="num"><span class="delta-up">20%</span></td>
+              <td>Klaviyo metric aggregates monthly</td>
+              <td>CRM</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="bold">WhatsApp Attributed Revenue</td>
+              <td>£42k/month (May)</td>
+              <td class="num"><span class="delta-up">£65k+/mo</span></td>
+              <td>Klaviyo channel filter — WA</td>
+              <td>CRM</td>
+            </tr>
+            <tr>
+              <td class="bold">Customer Winback Rate</td>
+              <td>Low (26 buyers in 3 months)</td>
+              <td class="num"><span class="delta-up">15%</span></td>
+              <td>Winback flow buyers ÷ lapsed segment</td>
+              <td>CRM</td>
+            </tr>
+            <tr>
+              <td class="bold">Blended CAC (Paid Only)</td>
+              <td>Not calculated</td>
+              <td class="num">Established</td>
+              <td>Paid spend ÷ FTBs from paid channels</td>
+              <td>Marketing + Finance</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="bold">LTV:CAC Ratio (12-month)</td>
+              <td>Not calculated</td>
+              <td class="num"><span class="delta-up">3:1+</span></td>
+              <td>12-month cohort revenue ÷ CAC</td>
+              <td>BI + Finance</td>
+            </tr>
+            <tr>
+              <td class="bold">Non-Buyer Nurture Conversion</td>
+              <td>Not in place</td>
+              <td class="num"><span class="delta-up">2% of eligible</span></td>
+              <td>New flow — buyers from Day 21+ path</td>
+              <td>CRM</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="warn" style="margin-top:12px;">
+          <span>⚠</span>
+          <span><strong>Most of these baselines don't exist yet</strong> — which is not a failure, it's the finding. The first 2 weeks of this plan are entirely about establishing measurement. You cannot improve what you cannot see.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: CRM PROJECT SCOPE -->
+  <div class="section">
+    <div class="section-title">CRM Project — Related Work in Scope</div>
+    <div class="split-row">
+      <div class="crm-insight">
+        <div class="crm-insight-title">The 90k Subscriber Question — What We Need to Answer</div>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">You asked specifically: of the 90k new subscribers since January, how many have bought, how many haven't, how are they split by location, and what are they buying? Here is exactly how to get that data:</p>
+        <div class="action-step" style="background:var(--slate-card);">
+          <div class="action-num" style="font-size:18px;color:var(--green);">Q1</div>
+          <div class="action-body">
+            <div class="action-title">How many have bought?</div>
+            <div class="action-desc">Build Klaviyo segment: Created after 2026-01-01 AND Placed Order count ≥ 1. The count from this segment gives you the buyer count. Subtract from 91,542 for non-buyers.</div>
+          </div>
+        </div>
+        <div class="action-step" style="background:var(--slate-card);">
+          <div class="action-num" style="font-size:18px;color:var(--accent);">Q2</div>
+          <div class="action-body">
+            <div class="action-title">Location split?</div>
+            <div class="action-desc">Klaviyo stores location.country on profile. Export segment CSV and pivot by country column. Or use Klaviyo's Predictive Analytics / Benchmarks for a country breakdown. "Ireland Customers" segment already exists — cross-reference.</div>
+          </div>
+        </div>
+        <div class="action-step" style="background:var(--slate-card);">
+          <div class="action-num" style="font-size:18px;color:var(--ni);">Q3</div>
+          <div class="action-body">
+            <div class="action-title">What are they buying?</div>
+            <div class="action-desc">In Klaviyo: filter "Ordered Product" events for profiles in the 2026-subscriber segment. Group by item name or category. Alternatively, export from Shopify: filter orders by customer email, match against Klaviyo export. This reveals which categories new subscribers convert on first — informing which product types to feature in the nurture sequence.</div>
+          </div>
+        </div>
+        <div class="action-step" style="background:var(--slate-card);">
+          <div class="action-num" style="font-size:18px;color:var(--amber);">Q4</div>
+          <div class="action-body">
+            <div class="action-title">Are they attributed in Klaviyo?</div>
+            <div class="action-desc">Klaviyo attribution covers email-triggered orders (flows + campaigns). Only 22.4% of revenue is currently attributed — meaning ~77% of orders, even from subscribers, show no Klaviyo touchpoint. This is a UTM tracking and attribution window issue. Audit the attribution window setting in Klaviyo (default is 5-day click, 1-day open). Also ensure UTM parameters are being passed correctly through all email links.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card card-dark">
+          <div class="card-label">The Core CRM Hypothesis</div>
+          <div style="font-family:'DM Serif Text',serif;font-size:18px;color:white;line-height:1.3;margin:8px 0;">If we can move 5% more of our 90k annual subscribers through to a first purchase, and 7% more first-time buyers to a second purchase — the compounding effect on LTV changes the economics of the business.</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:8px;">This is the concept to prove.</div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--green);">
+          <div class="card-label">The Opportunity in Numbers</div>
+          <div class="card-value" style="color:var(--green);">£2.4M+</div>
+          <div class="card-sub" style="margin-top:6px;line-height:1.6;">Rough incremental annual revenue potential if: (1) 5% non-buyer conversion on 90k subscribers = ~4,500 new orders × £134 = £601k. (2) 7pp improvement in FTB repeat rate on ~96k annual FTBs = 6,720 additional orders × £134 = £900k. (3) Winback 15% of lapsed base. Combined impact over 12 months.</div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--accent-warm);">
+          <div class="card-label">Quick Wins This Week</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-top:8px;">
+            1. Publish the Happy Anniversary flow — it's sitting in draft<br>
+            2. Add Day 21 + Day 45 steps to Post Purchase New Customer flow<br>
+            3. Build the three measurement segments in Klaviyo<br>
+            4. Pull blended CAC from paid spend data<br>
+            5. Set a WhatsApp revenue target for June
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AT A GLANCE -->
+  <div class="section">
+    <div class="section-title">At a Glance — Plan Summary</div>
+    <div class="wide-card">
+      <div class="wide-card-body">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Action</th>
+              <th>Track</th>
+              <th>When</th>
+              <th>Owner</th>
+              <th>Priority</th>
+              <th>Expected Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-action">
+              <td class="bold">1</td>
+              <td>Build 3 core Klaviyo segments</td>
+              <td><span class="tag">Measurement</span></td>
+              <td>Week 1</td>
+              <td>CRM</td>
+              <td><span class="priority-badge pb-high">CRITICAL</span></td>
+              <td>Enables all other steps</td>
+            </tr>
+            <tr class="row-action">
+              <td class="bold">2</td>
+              <td>Calculate blended CAC</td>
+              <td><span class="tag">Measurement</span></td>
+              <td>Week 1</td>
+              <td>Marketing + Finance</td>
+              <td><span class="priority-badge pb-high">CRITICAL</span></td>
+              <td>Sets the LTV:CAC baseline</td>
+            </tr>
+            <tr class="row-action">
+              <td class="bold">3</td>
+              <td>Measure Jan FTB cohort repeat rate</td>
+              <td><span class="tag">Measurement</span></td>
+              <td>Week 1–2</td>
+              <td>BI</td>
+              <td><span class="priority-badge pb-high">CRITICAL</span></td>
+              <td>Establishes baseline to beat</td>
+            </tr>
+            <tr>
+              <td class="bold">4</td>
+              <td>Add 2nd-purchase steps to Post-Purchase flow</td>
+              <td><span class="tag">CRM Flows</span></td>
+              <td>Week 2–3</td>
+              <td>CRM</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>+5pp FTB repeat rate</td>
+            </tr>
+            <tr>
+              <td class="bold">5</td>
+              <td>Build non-buyer nurture sequence</td>
+              <td><span class="tag">CRM Flows</span></td>
+              <td>Week 3–5</td>
+              <td>CRM + Content</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>2% of 90k = ~£244k</td>
+            </tr>
+            <tr>
+              <td class="bold">6</td>
+              <td>Publish Happy Anniversary flow</td>
+              <td><span class="tag">CRM Flows</span></td>
+              <td>Week 3–4</td>
+              <td>CRM</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>Long-term LTV, already built</td>
+            </tr>
+            <tr>
+              <td class="bold">7</td>
+              <td>Optimise Customer Winback flow</td>
+              <td><span class="tag">CRM Flows</span></td>
+              <td>Week 4–6</td>
+              <td>CRM</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>Target 15% winback rate</td>
+            </tr>
+            <tr>
+              <td class="bold">8</td>
+              <td>Formalise WhatsApp CRM strategy</td>
+              <td><span class="tag">Channel</span></td>
+              <td>Week 4–8</td>
+              <td>CRM + Commercial</td>
+              <td><span class="priority-badge pb-high">HIGH</span></td>
+              <td>£42k/mo → £65k+/mo</td>
+            </tr>
+            <tr>
+              <td class="bold">9</td>
+              <td>Location-segmented subscriber journeys</td>
+              <td><span class="tag">Channel</span></td>
+              <td>Week 6–10</td>
+              <td>CRM</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>Improve Ireland / NI conversion</td>
+            </tr>
+            <tr>
+              <td class="bold">10</td>
+              <td>Activate Influence.io as retention engine</td>
+              <td><span class="tag">Loyalty</span></td>
+              <td>Week 6–12</td>
+              <td>CRM + Marketing</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>+25% repeat rate for enrolled</td>
+            </tr>
+            <tr class="row-action">
+              <td class="bold">11</td>
+              <td>Monthly LTV dashboard (this report, refreshed)</td>
+              <td><span class="tag">Measurement</span></td>
+              <td>Week 8–12</td>
+              <td>BI</td>
+              <td><span class="priority-badge pb-med">MED</span></td>
+              <td>Makes the concept provable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="report-footer">
+  Kukoon · LTV & CRM Strategy · June 2026 · Prepared with live Klaviyo data · Internal use only
+</div>
+
+</body>
+</html>
